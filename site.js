@@ -10,3 +10,5 @@ if(box)box.innerHTML=ul(news.slice(0,7))+(news.length>7?'<details><summary>Older
 if(all)all.innerHTML=[...new Set(publications.map(p=>p.year))].map(y=>`<h2 class="y">${y}</h2>`+list(publications.filter(p=>p.year===y))).join('');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{rootMargin:'100px'});document.querySelectorAll('video').forEach(v=>{v.muted=true;see.observe(v)})}
 }
+// 방문 기록: 접속한 페이지와 들어온 경로를 기록기(Cloudflare)로 보냅니다.
+if(/^(irobot-lab\.github\.io|irobot\.dongguk\.edu)$/.test(location.hostname))try{navigator.sendBeacon('https://irobot-visitor-logger.limsc-dgu-2022.workers.dev/',JSON.stringify({page:location.pathname,referrer:document.referrer}))}catch(e){}
