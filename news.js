@@ -7,7 +7,6 @@ const news = [
   {date:"2026", text:"[MulPlanLM](https://youngchae912.github.io/MulPhyLM/) is published in Intelligent Service Robotics."},
   {date:"2026", text:"[Pixel2Catch](https://seongdrgn.github.io/pixel2catch/) and [ThermoAct](https://youngchae912.github.io/ThermoAct/) are published in IEEE Robotics and Automation Letters."},
   {date:"2026", text:"Kangil Yoon received his Ph.D. and joined ETRI."},
-  {date:"2026", text:"Soo-Chul Lim was promoted to Professor."},
   {date:"2025", text:"[Progressive Policy Learning](https://lee-kangwon.github.io/HPPL/) for bimanual manipulation is published in Mathematics."},
   {date:"2025", text:"Our [real-to-sim cloth modeling](https://doi.org/10.1093/jcde/qwaf065) paper was named Editor’s Choice by the Journal of Computational Design and Engineering."},
   {date:"2025", text:"Kang-Won Lee received his Ph.D. and joined KIMM."},
