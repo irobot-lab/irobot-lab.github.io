@@ -6,7 +6,7 @@ const box=document.getElementById('news'),all=document.getElementById('all');
 const item=n=>`<li><span class="sub">${E(n.date)}</span><p>${E(n.text).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>')}</p></li>`,ul=a=>'<ul class="news">'+a.map(item).join('')+'</ul>';
 const nums=(id,a,lang)=>{const e=document.getElementById(id);if(e)e.innerHTML=`<ol reversed class="nums" style="margin:0;padding:0;list-style:none"${lang?` lang="${lang}"`:''}>`+a.map((p,i)=>`<li><span class="sub">${a.length-i}</span><div><h3>${E(p.title)}</h3><p class="sub">${E(p.authors)}</p><p>${E(p.detail)}</p>${p.url?`<p>${A(p.url,'Project page')}</p>`:''}</div></li>`).join('')+'</ol>'};
 nums('conf',conferences);nums('patint',patentsInternational);nums('patkr',patentsKorea,'ko');
-if(box)box.innerHTML=ul(news.slice(0,6))+(news.length>6?'<details><summary>Older news</summary>'+ul(news.slice(6))+'</details>':'');
+if(box)box.innerHTML=ul(news.slice(0,7))+(news.length>7?'<details><summary>Older news</summary>'+ul(news.slice(7))+'</details>':'');
 if(all)all.innerHTML=[...new Set(publications.map(p=>p.year))].map(y=>`<h2 class="y">${y}</h2>`+list(publications.filter(p=>p.year===y))).join('');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{rootMargin:'100px'});document.querySelectorAll('video').forEach(v=>{v.muted=true;see.observe(v)})}
 }
