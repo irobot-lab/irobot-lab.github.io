@@ -10,5 +10,7 @@ if(box)box.innerHTML=ul(news.slice(0,7))+(news.length>7?'<details><summary>Older
 if(all)all.innerHTML=[...new Set(publications.map(p=>p.year))].map(y=>`<h2 class="y">${y}</h2>`+list(publications.filter(p=>p.year===y))).join('');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{rootMargin:'100px'});document.querySelectorAll('video').forEach(v=>{v.muted=true;see.observe(v)})}
 }
+// 외부 사이트와 PDF 링크는 새 창(탭)에서 엽니다. 새로 추가한 링크에도 자동으로 적용됩니다.
+document.querySelectorAll('a[href]').forEach(a=>{if(/^https?:$/.test(a.protocol)&&(a.host!==location.host||/\.pdf$/i.test(a.pathname))){a.target='_blank';a.rel='noopener'}});
 // 방문 기록: 접속한 페이지와 들어온 경로를 기록기(Cloudflare)로 보냅니다.
 if(/^(irobot-lab\.github\.io|irobot\.dongguk\.edu)$/.test(location.hostname))try{let id='';try{id=localStorage.getItem('irobot_visitor_id')||'';if(!id){id=crypto.randomUUID();localStorage.setItem('irobot_visitor_id',id)}}catch(e){}navigator.sendBeacon('https://irobot-visitor-logger.limsc-dgu-2022.workers.dev/',JSON.stringify({page:location.pathname,referrer:document.referrer,id}))}catch(e){}
